@@ -1,0 +1,223 @@
+/* Enhanced Analysis Features Styles */
+
+.analysis-feature-card {
+    background: rgba(42, 42, 74, 0.7);
+    border-radius: var(--border-radius);
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.analysis-feature-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(139, 92, 246, 0.3);
+    border-color: var(--accent-color);
+}
+
+.feature-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+}
+
+.feature-icon {
+    font-size: 1.2em;
+    color: var(--accent-color);
+    margin-right: 10px;
+}
+
+.feature-title {
+    font-size: 1.1em;
+    color: var(--text-light);
+    font-family: var(--font-family-tech);
+    font-weight: 600;
+    margin: 0;
+}
+
+.feature-content {
+    color: var(--text-light);
+    font-size: 0.95em;
+    line-height: 1.6;
+}
+
+.feature-highlight {
+    color: var(--accent-color);
+    font-weight: 600;
+}
+
+.feature-bullish {
+    color: var(--success-green);
+}
+
+.feature-bearish {
+    color: var(--danger-red);
+}
+
+.feature-neutral {
+    color: var(--text-muted);
+}
+
+/* Liquidity Zones Visualization */
+.liquidity-zone {
+    height: 2px;
+    position: relative;
+    margin: 2px 0;
+}
+
+.accumulation-zone {
+    background: rgba(34, 197, 94, 0.6);
+}
+
+.distribution-zone {
+    background: rgba(239, 68, 68, 0.6);
+}
+
+.hidden-liquidity {
+    background: rgba(139, 92, 246, 0.6);
+    height: 1px;
+}
+
+.zone-label {
+    position: absolute;
+    right: 10px;
+    font-size: 0.8em;
+    font-family: var(--font-family-tech);
+    padding: 1px 5px;
+    border-radius: 3px;
+}
+
+/* Round Numbers */
+.round-number {
+    display: inline-block;
+    background: rgba(139, 92, 246, 0.2);
+    color: var(--accent-color);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-family: var(--font-family-tech);
+    font-size: 0.9em;
+    margin: 2px;
+}
+
+/* Pattern Strength Indicator */
+.pattern-strength {
+    display: inline-block;
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+    margin-top: 5px;
+    overflow: hidden;
+}
+
+.strength-bar {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.5s ease;
+}
+
+.strength-high {
+    background: linear-gradient(90deg, var(--success-green), #86efac);
+}
+
+.strength-medium {
+    background: linear-gradient(90deg, var(--warning-orange), #fde68a);
+}
+
+.strength-low {
+    background: linear-gradient(90deg, var(--danger-red), #fecaca);
+}
+
+/* Technical Indicators */
+.indicator-value {
+    font-family: var(--font-family-tech);
+    font-weight: 600;
+}
+
+.indicator-bullish {
+    color: var(--success-green);
+}
+
+.indicator-bearish {
+    color: var(--danger-red);
+}
+
+.indicator-neutral {
+    color: var(--text-muted);
+}
+
+/* Breakout Signals */
+.breakout-signal {
+    padding: 8px 12px;
+    border-radius: var(--border-radius);
+    font-family: var(--font-family-tech);
+    font-size: 0.9em;
+    margin: 5px 0;
+    text-align: center;
+}
+
+.breakout-buy {
+    background: rgba(34, 197, 94, 0.2);
+    border: 1px solid var(--success-green);
+}
+
+.breakout-sell {
+    background: rgba(239, 68, 68, 0.2);
+    border: 1px solid var(--danger-red);
+}
+
+/* Hidden Liquidity Card */
+.hidden-liquidity-card {
+    background: rgba(26, 26, 46, 0.8);
+    border-radius: var(--border-radius);
+    padding: 12px;
+    margin-top: 10px;
+    border: 1px dashed rgba(139, 92, 246, 0.4);
+}
+
+.hidden-liquidity-title {
+    font-size: 0.9em;
+    color: var(--accent-color);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .analysis-feature-card {
+        padding: 12px;
+    }
+    
+    .feature-title {
+        font-size: 1em;
+    }
+    
+    .feature-content {
+        font-size: 0.9em;
+    }
+}
+
+@media (max-width: 480px) {
+    .analysis-feature-card {
+        padding: 10px;
+        margin-bottom: 10px;
+    }
+    
+    .feature-header {
+        margin-bottom: 8px;
+        padding-bottom: 5px;
+    }
+    
+    .feature-icon {
+        font-size: 1em;
+    }
+    
+    .feature-title {
+        font-size: 0.95em;
+    }
+}

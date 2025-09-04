@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Trading Analysis System - Professional Chart Analyzer</title>
+    <meta name="description" content="محلل شارتات احترافي بالذكاء الاصطناعي - تحليل دقيق للشموع اليابانية ومؤشر RSI والدعوم والمقاومات">
+    <meta name="keywords" content="تحليل شارتات, ذكاء اصطناعي, تداول, فوركس, شموع يابانية, RSI">
+    <meta name="author" content="Chart Analyzer Pro">
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="AI-Powered Trading Analysis System">
+    <meta property="og:description" content="محلل شارتات احترافي بالذكاء الاصطناعي">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yourdomain.com">
+    <meta property="og:image" content="https://yourdomain.com/icons/icon-512x512.png">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AI-Powered Trading Analysis System">
+    <meta name="twitter:description" content="محلل شارتات احترافي بالذكاء الاصطناعي">
+    <meta name="twitter:image" content="https://yourdomain.com/icons/icon-512x512.png">
+
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#8b5cf6">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Chart Analyzer">
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+
+    <!-- Manifest -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Fonts and Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/enhancedAnalysis.css">
+</head>
+
+<body>
+    <!-- الخلفية المتحركة -->
+    <div class="animated-background">
+        <div class="neural-network" id="neuralNetwork"></div>
+    </div>
+
+    <!-- الحاوي الرئيسي -->
+    <div class="main-container">
+        <!-- الهيدر -->
+        <header class="header">
+            <div class="ai-badge">
+                🤖 Power Bot
+            </div>
+
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h1 class="logo-text">AI-Powered Trading Analysis System</h1>
+                <p class="logo-subtitle">Professional Chart Analysis with Advanced AI</p>
+            </div>
+
+            <!-- شبكة المميزات -->
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-chart-column"></i></div>
+                    <div class="feature-title">تحليل الشموع اليابانية</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-layer-group"></i></div>
+                    <div class="feature-title">تحليل الدعوم والمقاومات</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-search-dollar"></i></div>
+                    <div class="feature-title">تحديد الأنماط الفنية</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <div class="feature-title">تحليل فني متقدم</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-clock"></i></div>
+                    <div class="feature-title">تحليل سريع وفعال</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-bullseye"></i></div>
+                    <div class="feature-title">توصيات احترافية</div>
+                </div>
+            </div>
+
+            <button type="button" class="start-button" onclick="openAnalyzer()">
+                <i class="fas fa-rocket"></i>
+                Start Professional Analysis
+            </button>
+        </header>
+    </div>
+
+    <!-- النافذة العائمة -->
+    <div class="floating-window" id="analyzerWindow" aria-hidden="true">
+        <div class="window-header">
+            <div>
+                <h3 class="window-title">
+                    <i class="fas fa-brain"></i> Professional Chart Analyzer
+                </h3>
+                <div class="ai-status">
+                    <div class="status-dot"></div>
+                    AI Analysis Engine Connected
+                </div>
+            </div>
+            <button type="button" class="close-button" onclick="closeAnalyzer()" aria-label="Close Window" title="Close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <!-- Upload Area -->
+        <div class="upload-section">
+            <div class="upload-guide">
+                <h4><i class="fas fa-info-circle"></i> How to Upload Your Chart</h4>
+                <div class="upload-methods">
+                    <div class="method">
+                        <div class="method-icon"><i class="fas fa-mouse-pointer"></i></div>
+                        <div class="method-text">Click the upload area below</div>
+                    </div>
+                    <div class="method">
+                        <div class="method-icon"><i class="fas fa-hand-paper"></i></div>
+                        <div class="method-text">Drag & drop your image</div>
+                    </div>
+                    <div class="method">
+                        <div class="method-icon"><i class="fas fa-keyboard"></i></div>
+                        <div class="method-text">Press Enter or Space to open</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="upload-area" id="uploadArea" onclick="document.getElementById('fileInput').click()">
+                <div class="upload-icon">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                </div>
+                <div class="upload-text">Upload Chart Image for Professional Analysis</div>
+                <div class="upload-hint">Drag & Drop your chart image here or click to browse</div>
+                <div class="supported-formats">
+                    <span class="format-badge">JPG</span>
+                    <span class="format-badge">PNG</span>
+                    <span class="format-badge">WEBP</span>
+                    <span class="format-badge">BMP</span>
+                </div>
+                <input type="file" id="fileInput" accept="image/*" onchange="analyzeImage(this.files[0])" aria-label="Select chart image" title="Select chart image">
+            </div>
+        </div>
+
+        <!-- منطقة التحليل -->
+        <div class="analysis-area" id="analysisArea">
+            <div class="ai-brain">
+                <div class="brain-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <div class="ai-status-text">
+                    الذكاء الاصطناعي يحلل الصورة...
+                </div>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div class="analysis-steps">
+                <div class="step" id="step1">
+                    <div class="step-icon">🔍</div>
+                    <div class="step-text">قراءة الصورة</div>
+                </div>
+                <div class="step" id="step2">
+                    <div class="step-icon">🕯️</div>
+                    <div class="step-text">تحليل الشموع</div>
+                </div>
+                <div class="step" id="step3">
+                    <div class="step-icon">📈</div>
+                    <div class="step-text">تحليل الدعوم والمقاومات</div>
+                </div>
+                <div class="step" id="step4">
+                    <div class="step-icon">🎯</div>
+                    <div class="step-text">إصدار التوصية</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- منطقة النتائج -->
+        <div class="results-area" id="resultsArea">
+            <div class="result-header">
+                <div class="analysis-complete">
+                    <i class="fas fa-check-circle"></i> تم التحليل بنجاح
+                </div>
+            </div>
+
+            <div class="visual-analysis-card">
+                <h4 class="card-title"><i class="fas fa-chart-area"></i> التحليل البصري</h4>
+                <canvas id="visualAnalysisCanvas"></canvas>
+            </div>
+
+            <div class="recommendation-card">
+                <div class="recommendation" id="recommendation"></div>
+                <div class="confidence" id="confidence"></div>
+                <div class="strength" id="strength"></div>
+
+                <div class="analysis-details" id="analysisDetailsContainer">
+                    <!-- Dynamic content will be inserted here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/keyhandler.js"></script>
+    <script src="js/tradingKeyHandler.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/analysis.js"></script>
+    <script src="js/enhancedAnalysis.js"></script>
+
+
+</body>
+
+</html>

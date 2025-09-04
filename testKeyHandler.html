@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trading Key Handler Test</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #0f0c29);
+            color: #e0e0e0;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            color: #8b5cf6;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px rgba(139, 92, 246, 0.7);
+        }
+        
+        .test-section {
+            background: rgba(26, 26, 46, 0.7);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+        }
+        
+        .test-title {
+            font-family: 'Orbitron', sans-serif;
+            color: #8b5cf6;
+            margin-top: 0;
+        }
+        
+        .key-guide {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .key-card {
+            background: rgba(42, 42, 74, 0.7);
+            border-radius: 8px;
+            padding: 15px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            text-align: center;
+        }
+        
+        .key-combo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2em;
+            color: #8b5cf6;
+            margin: 0 0 10px 0;
+        }
+        
+        .key-action {
+            font-size: 0.9em;
+            color: #a0a0a0;
+        }
+        
+        .console {
+            background: rgba(10, 10, 30, 0.8);
+            border-radius: 8px;
+            padding: 15px;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.9em;
+            height: 200px;
+            overflow-y: auto;
+            margin-top: 20px;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+        }
+        
+        .console-entry {
+            margin: 5px 0;
+            padding: 5px 0;
+            border-bottom: 1px solid rgba(139, 92, 246, 0.1);
+        }
+        
+        .console-time {
+            color: #6d3edb;
+        }
+        
+        .console-message {
+            color: #22c55e;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #8b5cf6, #6d3edb);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px 5px;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+        }
+        
+        .instructions {
+            background: rgba(34, 197, 94, 0.1);
+            border-left: 4px solid #22c55e;
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Trading Key Handler Test</h1>
+        
+        <div class="test-section">
+            <h2 class="test-title">Key Handler Functionality</h2>
+            
+            <div class="instructions">
+                <p><strong>Instructions:</strong> Click on the page to focus, then try the key combinations below. Check the console output at the bottom to see the debug messages.</p>
+            </div>
+            
+            <div class="key-guide">
+                <div class="key-card">
+                    <div class="key-combo">Enter (↵)</div>
+                    <div class="key-action">Start Analysis / Open File Dialog</div>
+                </div>
+                <div class="key-card">
+                    <div class="key-combo">Space</div>
+                    <div class="key-action">Toggle Analyzer Window</div>
+                </div>
+                <div class="key-card">
+                    <div class="key-combo">Escape (Esc)</div>
+                    <div class="key-action">Close Analyzer Window</div>
+                </div>
+                <div class="key-card">
+                    <div class="key-combo">Ctrl+A</div>
+                    <div class="key-action">Open Analyzer Window</div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin: 20px 0;">
+                <button onclick="testEnterKey()">Test Enter Key</button>
+                <button onclick="testSpaceKey()">Test Space Key</button>
+                <button onclick="testEscapeKey()">Test Escape Key</button>
+                <button onclick="testCtrlA()">Test Ctrl+A</button>
+                <button onclick="clearConsole()">Clear Console</button>
+            </div>
+            
+            <h3 class="test-title">Debug Console Output</h3>
+            <div class="console" id="debugConsole">
+                <div class="console-entry">
+                    <span class="console-time">[00:00:00]</span> 
+                    <span class="console-message">✅ TRADING KEY HANDLER INITIALIZED - READY FOR PROFESSIONAL ANALYSIS</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/tradingKeyHandler.js"></script>
+    <script>
+        // Initialize key handler
+        if (typeof initializeTradingKeyHandler === 'function') {
+            initializeTradingKeyHandler();
+        }
+        
+        // Console logging function
+        function logToConsole(message) {
+            const consoleEl = document.getElementById('debugConsole');
+            const now = new Date();
+            const timeString = now.toTimeString().split(' ')[0];
+            
+            const entry = document.createElement('div');
+            entry.className = 'console-entry';
+            entry.innerHTML = `<span class="console-time">[${timeString}]</span> <span class="console-message">${message}</span>`;
+            
+            consoleEl.appendChild(entry);
+            consoleEl.scrollTop = consoleEl.scrollHeight;
+        }
+        
+        // Override console.log to also show in our debug console
+        const originalLog = console.log;
+        console.log = function() {
+            logToConsole(Array.from(arguments).join(' '));
+            originalLog.apply(console, arguments);
+        };
+        
+        // Test functions
+        function testEnterKey() {
+            const event = new KeyboardEvent('keydown', { keyCode: 13, key: 'Enter' });
+            document.dispatchEvent(event);
+        }
+        
+        function testSpaceKey() {
+            const event = new KeyboardEvent('keydown', { keyCode: 32, key: ' ' });
+            document.dispatchEvent(event);
+        }
+        
+        function testEscapeKey() {
+            const event = new KeyboardEvent('keydown', { keyCode: 27, key: 'Escape' });
+            document.dispatchEvent(event);
+        }
+        
+        function testCtrlA() {
+            const event = new KeyboardEvent('keydown', { keyCode: 65, key: 'a', ctrlKey: true });
+            document.dispatchEvent(event);
+        }
+        
+        function clearConsole() {
+            const consoleEl = document.getElementById('debugConsole');
+            consoleEl.innerHTML = '';
+        }
+        
+        // Focus the page when clicked
+        document.addEventListener('click', function() {
+            document.focus();
+        });
+    </script>
+</body>
+</html>
